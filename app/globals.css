@@ -1,0 +1,587 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+
+/* Locked "Dark Botanical & Arcane" palette. Use only these. */
+:root {
+  --bg-obsidian: #0e1113;
+  --surface-cauldron: #161b1e;
+  --border-subtle: #262e33;
+  --text-parchment: #edeae4;
+  --text-muted: #9ba3a9;
+  --accent-sage: #6b9e78;
+  --accent-amethyst: #9d7cd8;
+  --accent-amber: #e0af68;
+
+  color-scheme: dark;
+}
+
+/* Lamp on: light mode. Same roles, readable on parchment (AA contrast). */
+[data-theme="light"] {
+  --bg-obsidian: #edeae4;
+  --surface-cauldron: #f6f4ef;
+  --border-subtle: #d6d1c7;
+  --text-parchment: #0e1113;
+  --text-muted: #4f575d;
+  --accent-sage: #3d6a4a;
+  --accent-amethyst: #6a48b0;
+  --accent-amber: #865710;
+
+  color-scheme: light;
+}
+
+html {
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    transition: none;
+  }
+}
+
+html {
+  background: var(--bg-obsidian);
+  color: var(--text-parchment);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-amethyst);
+  color: var(--bg-obsidian);
+}
+
+/* Pixel integrity: every pixel surface renders hard-edged. */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-amethyst);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Dream-archive layer: a record from a neighbouring timeline.         */
+/* Decorative only; colours come from the locked palette variables.    */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --archive-grain: 0.035;
+  --archive-vignette: 0.5;
+}
+
+[data-theme="light"] {
+  --archive-grain: 0.03;
+  --archive-vignette: 0;
+}
+
+.archive-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+
+.archive-overlay > div {
+  position: absolute;
+  inset: 0;
+}
+
+.archive-grain {
+  inset: -50% !important;
+  opacity: var(--archive-grain);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.93  0 0 0 0 0.92  0 0 0 0 0.89  0 0 0 1.2 -0.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: archive-grain 0.9s steps(6) infinite;
+  mix-blend-mode: overlay;
+}
+
+[data-theme="light"] .archive-grain {
+  mix-blend-mode: multiply;
+}
+
+
+.archive-vignette {
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    transparent 55%,
+    color-mix(in srgb, var(--bg-obsidian) calc(var(--archive-vignette) * 100%), transparent) 100%
+  );
+}
+
+@keyframes archive-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -4%); }
+  60% { transform: translate(-4%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(-1%, 4%); }
+}
+
+/* Headings with a faint double from the other timeline. */
+.ghost-text {
+  position: relative;
+  display: inline-block;
+}
+
+.ghost-text::after {
+  content: attr(data-echo) / "";
+  position: absolute;
+  inset: 0;
+  color: var(--accent-amethyst);
+  opacity: 0.28;
+  pointer-events: none;
+  user-select: none;
+  animation: ghost-drift 9s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+[data-theme="light"] .ghost-text::after {
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+}
+
+@keyframes ghost-drift {
+  0%, 100% { transform: translate(1.5px, -1px); opacity: 0.18; }
+  35% { transform: translate(-1px, 1.5px); opacity: 0.32; }
+  50% { transform: translate(-2.5px, 0.5px); opacity: 0.1; }
+  70% { transform: translate(0.5px, 2px); opacity: 0.28; }
+}
+
+/* Section seam: a thin line of portal light with a pixel rift. */
+.portal-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--border-subtle) 15%,
+    var(--accent-amethyst) 50%,
+    var(--border-subtle) 85%,
+    transparent
+  );
+}
+
+.portal-divider::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: -6px;
+  height: 13px;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--accent-amethyst) 35%, transparent),
+    transparent 70%
+  );
+  animation: portal-breathe 6s ease-in-out infinite;
+}
+
+.portal-divider__rift {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--bg-obsidian);
+  box-shadow: 0 0 0 1px var(--accent-amethyst), 0 0 0 3px var(--bg-obsidian), 0 0 0 4px color-mix(in srgb, var(--accent-amethyst) 40%, transparent);
+  z-index: 1;
+}
+
+@keyframes portal-breathe {
+  0%, 100% { opacity: 0.45; transform: scaleX(0.85); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+
+/* Archive status light. */
+.archive-signal {
+  animation: archive-signal 2.4s steps(2) infinite;
+}
+
+@keyframes archive-signal {
+  0%, 60% { opacity: 1; }
+  80% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-grain,
+  .ghost-text::after,
+  .portal-divider::after,
+  .archive-signal {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* The room is the page background. Content floats over it; stepping   */
+/* inside ("exploring") fades the page away and lets you walk around.  */
+/* ------------------------------------------------------------------ */
+
+.world-haze {
+  /* Darkens only the strip behind the hero panel, never the room itself. */
+  background: linear-gradient(90deg, rgb(14 17 19 / 0.75) 0%, rgb(14 17 19 / 0.35) 30%, transparent 48%);
+  transition: opacity 600ms ease;
+}
+
+@media (max-width: 1023px) {
+  .world-haze {
+    background: rgb(14 17 19 / 0.45);
+  }
+}
+
+.world-content {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+  transition: opacity 500ms ease, visibility 0s linear 0s;
+}
+
+.world-content :where(nav, section, footer, .world-panel) {
+  pointer-events: auto;
+}
+
+/* The hero leaves its right side open so the room shows through and stays clickable. */
+.world-content .world-hero {
+  pointer-events: none;
+}
+
+.world-content .world-hero .world-panel {
+  pointer-events: auto;
+}
+
+[data-exploring] {
+  overflow: hidden;
+}
+
+[data-exploring] .world-content {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 500ms ease, visibility 0s linear 500ms;
+}
+
+[data-exploring] .world-haze {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-haze,
+  .world-content,
+  [data-exploring] .world-content {
+    transition: none;
+  }
+}
+
+/* ---------- Game UI: battle-screen frames (amal's handheld-RPG inspo, own palette) ---------- */
+
+/* Retro desktop window in the locked palette: bevelled frame, title bar, chunky close box.
+   Always dark inside (it lives in the dark world), so the theme tokens are pinned here. */
+.game-window {
+  --bg-obsidian: #0e1113;
+  --surface-cauldron: #161b1e;
+  --border-subtle: #262e33;
+  --text-parchment: #edeae4;
+  --text-muted: #9ba3a9;
+  --accent-sage: #6b9e78;
+  --accent-amethyst: #9d7cd8;
+  --accent-amber: #e0af68;
+  background: #161b1e;
+  color: #edeae4;
+  border: 2px solid #0e1113;
+  box-shadow:
+    inset 2px 2px 0 0 #9ba3a9,
+    inset -2px -2px 0 0 #262e33,
+    4px 4px 0 0 #0e1113;
+  padding: 4px;
+}
+.game-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #9d7cd8;
+  color: #0e1113;
+  padding: 3px 4px 3px 10px;
+  font-family: var(--font-game, var(--font-jetbrains)), monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+/* Bevelled square button (close box, tabs, footer buttons). */
+.game-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #262e33;
+  color: #edeae4;
+  border: 2px solid #0e1113;
+  box-shadow: inset 2px 2px 0 0 #9ba3a9, inset -2px -2px 0 0 #0e1113;
+}
+.game-btn:active,
+.game-btn[aria-pressed="true"] {
+  box-shadow: inset 2px 2px 0 0 #0e1113, inset -2px -2px 0 0 #9ba3a9;
+}
+.game-btn:focus-visible {
+  outline: 2px dashed #e0af68;
+  outline-offset: 2px;
+}
+/* Tabs that sit on the window body, the selected one joins it. */
+.game-tab {
+  border: 2px solid #0e1113;
+  border-bottom: 0;
+  background: #0e1113;
+  color: #9ba3a9;
+  box-shadow: inset 2px 2px 0 0 #262e33;
+}
+.game-tab[aria-selected="true"] {
+  background: #161b1e;
+  color: #edeae4;
+  box-shadow: inset 2px 2px 0 0 #9ba3a9;
+  position: relative;
+  top: 2px;
+}
+/* Sunken well for content (like an inset list box). */
+.game-well {
+  background: #0e1113;
+  box-shadow: inset 2px 2px 0 0 #0e1113, inset -2px -2px 0 0 #262e33;
+  border: 2px solid #262e33;
+  border-right-color: #9ba3a9;
+  border-bottom-color: #9ba3a9;
+}
+
+/* Floppy disk card: shutter on top, notched corner, paper label. */
+.game-floppy {
+  position: relative;
+  background: #262e33;
+  border: 2px solid #0e1113;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  padding: 30px 10px 10px;
+}
+.game-floppy::before { /* metal shutter */
+  content: "";
+  position: absolute;
+  top: 0; left: 28%; width: 44%; height: 22px;
+  background: #9ba3a9;
+  box-shadow: inset 10px 0 0 0 #9ba3a9, inset 14px 0 0 0 #0e1113, inset -6px 0 0 0 #9ba3a9;
+  border: 2px solid #0e1113;
+  border-top: 0;
+}
+.game-floppy > .label {
+  background: #edeae4;
+  color: #0e1113;
+  padding: 8px 10px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 17px, rgb(157 124 216 / 0.35) 17px 18px);
+}
+
+/* Bracket frame: thick L on the left and bottom with a notched corner (stat blocks). */
+.game-bracket {
+  position: relative;
+  padding: 0.5rem 0.75rem 0.75rem 1rem;
+  border-left: 4px solid var(--text-parchment);
+  border-bottom: 4px solid var(--text-parchment);
+}
+.game-bracket::before,
+.game-bracket::after {
+  content: "";
+  position: absolute;
+  background: var(--text-parchment);
+}
+.game-bracket::before { /* cap on top of the left rail */
+  left: -4px; top: 0; width: 10px; height: 4px;
+}
+.game-bracket::after { /* tick at the right end of the bottom rail */
+  right: 0; bottom: -10px; width: 4px; height: 10px;
+}
+
+/* Progress bar: sunken track filled with chunky blocks, like an old copy dialog. */
+.game-bar {
+  display: flex;
+  align-items: stretch;
+  height: 16px;
+  background: #0e1113;
+  border: 2px solid #262e33;
+  border-right-color: #9ba3a9;
+  border-bottom-color: #9ba3a9;
+  padding: 2px;
+}
+.game-bar > b {
+  padding: 0 5px;
+  font-size: 9px;
+  line-height: 8px;
+  letter-spacing: 0.08em;
+  background: #9ba3a9;
+  color: #0e1113;
+  margin-right: 2px;
+}
+.game-bar > i {
+  position: relative;
+  flex: 1;
+}
+.game-bar > i > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: repeating-linear-gradient(to right, #6b9e78 0 6px, transparent 6px 8px);
+}
+
+/* "More text" arrow pinned to the window's corner. */
+.game-next {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 9px solid #e0af68;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .game-next { animation: game-bob 0.8s steps(2, jump-none) infinite; }
+}
+@keyframes game-bob { to { transform: translateY(3px); } }
+
+@keyframes popup-in { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+/* The "processing" bar crawls forward, then gives up and starts again. */
+@keyframes popup-stall { 0% { width: 4%; } 80% { width: 12%; } 100% { width: 4%; } }
+@keyframes disk-in { 0% { transform: translateY(-3px); } 50% { transform: translateY(2px); } 100% { transform: translateY(-3px); } }
+
+/* ---------- Quick view page: the same retro windows, in theme colours (follows the lamp) ---------- */
+.page-window {
+  background: var(--surface-cauldron);
+  border: 2px solid var(--border-subtle);
+  box-shadow: 4px 4px 0 0 color-mix(in srgb, var(--bg-obsidian) 85%, black);
+}
+.page-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 4px 10px;
+  background: var(--accent-amethyst);
+  color: var(--bg-obsidian);
+  font-family: var(--font-game, var(--font-jetbrains)), monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+}
+.page-titlebar .dots { display: flex; gap: 3px; }
+.page-titlebar .dots > i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  background: var(--surface-cauldron);
+  box-shadow: inset -2px -2px 0 0 var(--border-subtle);
+}
+.page-window:hover .page-titlebar .dots > i:last-child { background: var(--accent-amber); }
+
+/* ---------- VHS tracking glitch between the world and the page (palette only, no blur) ---------- */
+.vhs-glitch {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  overflow: hidden;
+  background: repeating-linear-gradient(to bottom, rgb(14 17 19 / 0.55) 0 2px, transparent 2px 4px);
+  animation: vhs-fade 620ms steps(6, jump-end) forwards;
+}
+.vhs-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14%;
+  top: -14%;
+  background:
+    linear-gradient(to right, transparent 0 6%, rgb(157 124 216 / 0.35) 6% 31%, transparent 31% 38%, rgb(237 234 228 / 0.18) 38% 72%, transparent 72% 80%, rgb(107 158 120 / 0.3) 80% 100%);
+  box-shadow: 0 6px 0 0 rgb(224 175 104 / 0.18), 0 -4px 0 0 rgb(157 124 216 / 0.25);
+  animation: vhs-roll 620ms steps(8, jump-end) forwards;
+}
+.vhs-osd {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  font-family: var(--font-game, var(--font-jetbrains)), monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #edeae4;
+  text-shadow: 2px 2px 0 #0e1113, -2px 0 0 #9d7cd8;
+}
+@keyframes vhs-roll { to { top: 100%; } }
+@keyframes vhs-fade { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Cassette reels: two frames swapped in steps while the sound plays. */
+.reel-b { opacity: 0; }
+.cassette-on .reel-a { animation: reel-a 300ms steps(1) infinite; }
+.cassette-on .reel-b { animation: reel-b 300ms steps(1) infinite; }
+@keyframes reel-a { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes reel-b { 0% { opacity: 0; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .cassette-on .reel-a, .cassette-on .reel-b { animation: none; }
+}
+@keyframes toast-in { from { transform: translateY(-120%); } to { transform: none; } }
+
+/* Record crate: a stepped-pixel vinyl that slides out of the sleeve and spins while playing */
+.record-disc {
+  border-radius: 9999px;
+  background: repeating-radial-gradient(circle, #0e1113 0 3px, #161b1e 3px 5px);
+  box-shadow: 0 0 0 2px #0e1113;
+}
+.record-disc > i {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle, #0e1113 0 3px, #9d7cd8 3px 22%, transparent 22%),
+    conic-gradient(from 0deg, transparent 0 40deg, rgba(237, 234, 228, 0.18) 40deg 52deg, transparent 52deg 220deg, rgba(237, 234, 228, 0.12) 220deg 230deg, transparent 230deg);
+}
+@keyframes record-spin { to { transform: rotate(360deg); } }
+
+/* Print / "save as PDF": the page becomes a plain, ink-friendly one-column CV. */
+@media print {
+  @page { margin: 14mm; }
+  :root, html[data-theme] {
+    --bg-obsidian: #ffffff;
+    --surface-cauldron: #ffffff;
+    --border-subtle: #cccccc;
+    --text-parchment: #111111;
+    --text-muted: #444444;
+    --accent-amethyst: #5b3fa0;
+    --accent-sage: #2f6b3f;
+    --accent-amber: #8a5a10;
+  }
+  html, body { background: #fff !important; }
+  [data-exploring] { overflow: visible !important; }
+  [data-exploring] .world-content { display: block !important; visibility: visible !important; opacity: 1 !important; }
+  .world-stage, .world-haze, .archive-overlay, .portal-divider, .vhs-glitch, nav { display: none !important; }
+  .world-hero > div { min-height: 0 !important; padding-top: 0 !important; }
+  section, footer { break-inside: auto; padding: 0 !important; }
+  section > div, footer > div { padding-top: 12px !important; padding-bottom: 12px !important; }
+  .page-window, .page-window li, article { break-inside: avoid; box-shadow: none !important; }
+  .page-titlebar { display: none !important; }
+  h1 { text-shadow: none !important; }
+  a[href^="http"]::after, a[href^="mailto:"]::after { content: " (" attr(href) ")"; font-size: 10px; color: #444; word-break: break-all; }
+}
+@media print {
+  h2, h3 { break-after: avoid; }
+  .bg-amethyst { background: transparent !important; color: #111 !important; }
+}
+
+/* Project filter: hide cards outside the chosen pillar */
+.project-grid[data-filter="ai"] > li:not([data-pillar="ai"]),
+.project-grid[data-filter="security"] > li:not([data-pillar="security"]),
+.project-grid[data-filter="creative"] > li:not([data-pillar="creative"]) {
+  display: none;
+}
+@media print {
+  .project-grid > li { display: flex !important; }
+}
