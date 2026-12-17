@@ -908,6 +908,8 @@ export default function HeroDiorama({ config }: HeroDioramaProps) {
                     top: pct(spot.rect.y, H),
                     width: pct(spot.rect.w, W),
                     height: pct(spot.rect.h, H),
+                    // where hit areas overlap (the treat sits on the desk), the smaller one wins the click
+                    zIndex: Math.max(1, 10000 - Math.round(spot.rect.w * spot.rect.h)),
                   }}
                   onMouseEnter={() => setHovered(spot.id)}
                   onMouseLeave={() => setHovered(null)}
