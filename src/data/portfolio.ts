@@ -299,7 +299,7 @@ export const hasLinkedIn = !/linkedin\.com\/?$/.test(profile.links.linkedin);
  * link previews when someone shares your portfolio).
  */
 export const site: SiteMeta = {
-  url: "https://amal-bouden.vercel.app",
+  url: "https://amal-bouden-portfolio-six.vercel.app",
   tagline: "Cybersecurity · AI · Full-stack",
   keywords: ["Amal Bouden", "portfolio", "computer engineering", "AI", "machine learning", "cybersecurity", "full-stack", "ENISO", "Security+", "internship"],
 };
