@@ -656,7 +656,7 @@ export const diorama: DioramaConfig = {
       label: "Crest",
       tooltip: "White, gold, a crown on top.",
       ariaLabel: "A white and gold crest with a crown, hanging on the wall",
-      rect: { x: 59, y: 12, w: 11, h: 34 },
+      rect: { x: 59, y: 12, w: 11, h: 40 },
       action: { type: "tooltip" },
       dialogue: [
         "A crowned crest, white and gold, a little faded at the edges.",
@@ -708,7 +708,7 @@ export const diorama: DioramaConfig = {
       tooltip: "Open the curtains and let the day in.",
       activeTooltip: "Daylight. Draw the curtains to bring the night back.",
       ariaLabel: "Window: switch between day and night",
-      rect: { x: 72, y: 8, w: 46, h: 34 },
+      rect: { x: 72, y: 8, w: 46, h: 42 },
       action: { type: "theme" },
     },
     {
