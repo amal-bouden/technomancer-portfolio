@@ -13,6 +13,7 @@ export const fr = {
       "Élève ingénieure en 2e année d'Informatique Appliquée à l'ENISO (Sousse), passionnée par la cybersécurité et les systèmes intelligents et connectés : IA, IoT et développement full-stack. Certifiée CompTIA Security+, trésorière du club ENISO CyberGuards, je conçois des logiciels sécurisés dès le départ : authentification JWT, contrôle d'accès par rôles et architecture réseau en zones.",
     location: "Tunisie · à distance ou sur site",
     availability: "Ouverte aux stages",
+    links: { cv: "/cv.pdf" },
   },
   sections: {
     projects: {
@@ -396,7 +397,7 @@ export const fr = {
     { id: "go-about", group: "Aller à", label: "À propos", keywords: "maintenant apprentissage langues" },
     { id: "go-skills", group: "Aller à", label: "Piliers techniques", keywords: "compétences stack langages" },
     { id: "go-contact", group: "Aller à", label: "Contact", keywords: "email recruter joindre" },
-    { id: "cv", group: "Liens", label: "Télécharger le CV", keywords: "cv résumé" },
+    { id: "cv", group: "Liens", label: "Télécharger le CV", keywords: "cv résumé", action: { type: "link", href: "/cv.pdf" } },
     { id: "github", group: "Liens" },
     { id: "linkedin", group: "Liens" },
     { id: "email", group: "Liens", label: "Envoyer un email" },

@@ -259,7 +259,7 @@ export const profile: Profile = {
   location: "Tunisia · open to remote & on-site",
   availability: "Open to internships",
   links: {
-    cv: "/cv.pdf",
+    cv: "/cv-en.pdf", // French version: /cv.pdf (used on /fr)
     github: "https://github.com/amal-bouden",
     // TODO(amal): paste your LinkedIn profile URL (the CV only links to linkedin.com).
     linkedin: "https://www.linkedin.com/",
