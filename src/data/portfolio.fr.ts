@@ -371,7 +371,7 @@ export const fr = {
       {
         id: "record-crate",
         label: "Bac à vinyles",
-        tooltip: "Neuf disques, toutes les humeurs d'un seul artiste. Appuyez sur E pour fouiller.",
+        tooltip: "Quinze disques, deux artistes, toutes les humeurs entre les deux. Appuyez sur E pour fouiller.",
         ariaLabel: "Un bac de vinyles à côté de la platine : les parcourir et en écouter un",
       },
       {

@@ -597,7 +597,7 @@ export const diorama: DioramaConfig = {
     plush: "/assets/diorama/decor/plush.png",
     turtle: "/assets/diorama/decor/turtle.png",
     sword: "/assets/diorama/decor/sword.png",
-    /** Record crate: amal's nine pixel covers side by side, 22x22 px each. */
+    /** Record crate: amal's fifteen pixel covers side by side, 22x22 px each (two artists). */
     crate: "/assets/diorama/decor/crate.png",
   },
   // amal picked the most popular song of each album (2026-12-16), in cover order.
@@ -611,6 +611,12 @@ export const diorama: DioramaConfig = {
     "4KW1lqgSr8TKrvBII0Brf8",
     "3qnoOm4fwZPBS116f5hpgF",
     "4RVbK6cV0VqWdpCDcx3hiT",
+    "4f8Mh5wuWHOsfXtzjrJB3t",
+    "6jbYpRPTEFl1HFKHk1IC0m",
+    "04QTBqa3IA4ZAKEuqRPzEH",
+    "4bEcoz1OcfMgUbp2ft8ieQ",
+    "3EG9FJ0ToLfgnc1IG2Z1wz",
+    "2CnrJj6Jz4vSe5E1hsWtpg",
   ],
   hotspots: [
     {
@@ -793,7 +799,7 @@ export const diorama: DioramaConfig = {
     {
       id: "record-crate",
       label: "Record crate",
-      tooltip: "Nine records, one artist's whole mood swing. Press E to dig in.",
+      tooltip: "Fifteen records, two artists, every mood in between. Press E to dig in.",
       ariaLabel: "A crate of records next to the turntable: flip through them and play one",
       rect: { x: 260, y: 126, w: 14, h: 25 },
       action: { type: "flip" },
