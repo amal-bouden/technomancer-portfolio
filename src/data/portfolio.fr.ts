@@ -10,7 +10,7 @@ export const fr = {
     focus: ["Cybersécurité", "IA", "Full-stack"],
     headline: "Je conçois des logiciels sûrs et intelligents, et j'apprends vite.",
     summary:
-      "Élève ingénieure en 2e année d'Informatique Appliquée à l'ENISO (Sousse), passionnée par la cybersécurité et les systèmes intelligents et connectés : IA, IoT et développement full-stack. Certifiée CompTIA Security+, trésorière du club ENISO CyberGuards, je conçois des logiciels sécurisés dès le départ : authentification JWT, contrôle d'accès par rôles et architecture réseau en zones.",
+      "Élève ingénieure en 2e année d'Informatique Appliquée à l'ENISO (Sousse), passionnée par la cybersécurité et les systèmes intelligents et connectés : IA, IoT et développement full-stack. Trésorière du club ENISO CyberGuards, je prépare la certification CompTIA Security+ (examen prévu en mars 2027) et je conçois des logiciels sécurisés dès le départ : authentification JWT, contrôle d'accès par rôles et architecture réseau en zones.",
     location: "Tunisie · à distance ou sur site",
     availability: "Ouverte aux stages",
     links: { cv: "/cv.pdf" },
@@ -70,6 +70,7 @@ export const fr = {
     },
   ],
   credentials: [
+    { id: "secplus", title: "CompTIA Security+ (en préparation, examen prévu en mars 2027)" },
     { id: "gomycode", title: "Certificat en cybersécurité" },
     { id: "nvidia-dli", title: "Fondamentaux du Deep Learning" },
     { id: "midnight-ai", title: "Hackathon Midnight AI : 4e place" },
@@ -196,7 +197,7 @@ export const fr = {
       title: "Cybersécurité",
       blurb: "La sécurité intégrée dès la première ligne, pas ajoutée après coup.",
       groups: [
-        { label: "Certifiée", items: ["CompTIA Security+", "GoMyCode Cybersécurité"] },
+        { label: "Certificats", items: ["GoMyCode Cybersécurité", "CompTIA Security+ (en préparation)"] },
         { label: "Pratique", items: ["Zones réseau & DMZ", "JWT", "RBAC", "Notions ISO 27001"] },
         { label: "Systèmes", items: ["Linux (Kali, Ubuntu)", "Windows", "Git"] },
       ],

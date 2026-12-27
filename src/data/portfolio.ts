@@ -255,7 +255,7 @@ export const profile: Profile = {
   focus: ["Cybersecurity", "AI", "Full-stack"],
   headline: "I build secure, intelligent software, and I learn fast.",
   summary:
-    "Second-year engineering student in Applied Computer Science at ENISO (Sousse), into cybersecurity and smart, connected systems: AI, IoT and full-stack development. CompTIA Security+ certified, treasurer of the ENISO CyberGuards security club, and I design software with security built in: JWT authentication, role-based access control and zoned network architecture.",
+    "Second-year engineering student in Applied Computer Science at ENISO (Sousse), into cybersecurity and smart, connected systems: AI, IoT and full-stack development. Treasurer of the ENISO CyberGuards security club, I'm preparing for CompTIA Security+ (exam planned March 2027) and I design software with security built in: JWT authentication, role-based access control and zoned network architecture.",
   location: "Tunisia · open to remote & on-site",
   availability: "Open to internships",
   links: {
@@ -356,7 +356,7 @@ export const timeline: readonly TimelineEntry[] = [
  * From amal's CV. TODO(amal): add the year of each one (and a link to verify it, if there is one).
  */
 export const credentials: readonly Credential[] = [
-  { id: "secplus", kind: "certification", title: "CompTIA Security+", issuer: "CompTIA" },
+  { id: "secplus", kind: "certification", title: "CompTIA Security+ (in preparation, exam planned March 2027)", issuer: "CompTIA" },
   { id: "gomycode", kind: "certification", title: "Cybersecurity certificate", issuer: "GoMyCode" },
   { id: "nvidia-dli", kind: "certification", title: "Fundamentals of Deep Learning", issuer: "NVIDIA Deep Learning Institute" },
   { id: "midnight-ai", kind: "competition", title: "Midnight AI Hackathon: 4th place", issuer: "Midnight AI" },
@@ -540,7 +540,7 @@ export const pillars: readonly TechnicalPillar[] = [
     title: "Cybersecurity",
     blurb: "Security built in from the first line, not bolted on.",
     groups: [
-      { label: "Certified", items: ["CompTIA Security+", "GoMyCode Cybersecurity"] },
+      { label: "Certificates", items: ["GoMyCode Cybersecurity", "CompTIA Security+ (in preparation)"] },
       { label: "Practice", items: ["Network zoning & DMZ", "JWT", "RBAC", "ISO 27001 basics"] },
       { label: "Systems", items: ["Linux (Kali, Ubuntu)", "Windows", "Git"] },
     ],
