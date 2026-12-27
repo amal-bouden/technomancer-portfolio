@@ -4,6 +4,8 @@ My bilingual (English and French) developer portfolio: a clear, recruiter-friend
 
 **[Visit the live site](https://amal-bouden-portfolio-six.vercel.app)**
 
+![Title screen over a pixel-art study at night](docs/screenshot.png)
+
 ## Features
 
 - Project pages, skills, experience and a CV in each language
