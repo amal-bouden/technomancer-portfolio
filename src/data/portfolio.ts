@@ -521,7 +521,7 @@ export const projects: readonly Project[] = [
     highlights: ["Built with Next.js and TypeScript", "Deployed on Vercel"],
     stack: ["Next.js", "TypeScript"],
     year: "2026",
-    links: { repo: "https://github.com/amal-bouden/eniso-cyberguards", demo: "https://eniso-cyberguards.vercel.app" },
+    links: { demo: "https://eniso-cyberguards.vercel.app" },
   },
   {
     id: "smart-bag",
